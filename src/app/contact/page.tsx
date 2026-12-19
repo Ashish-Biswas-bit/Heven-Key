@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import InquiryForm from "@/components/InquiryForm";
+import PageHero from "@/components/PageHero";
+export const metadata:Metadata={title:"Contact"};
+export default function ContactPage(){return <><PageHero title="Let's Begin a Conversation" subtitle="Whether you are ready to move or simply considering your next step, we would be glad to hear from you." image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85"/><section className="section-pad"><div className="container-site grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><aside><p className="eyebrow">Get in touch</p><h2 className="section-title mt-3">Your next move starts here.</h2><div className="mt-8 space-y-6">{[[Phone,"480 555 0148"],[Mail,"hello@havenandkey.com"],[MapPin,"Scottsdale, Arizona"],[Clock,"Mon–Fri, 9:00–6:00"]].map(([Icon,text])=>{const I=Icon as typeof Phone;return <div key={text as string} className="flex items-center gap-4"><span className="grid h-11 w-11 place-items-center border border-[#dedad0]"><I size={17}/></span><span className="text-sm">{text as string}</span></div>})}</div></aside><div className="border border-[#dedad0] bg-white p-6 sm:p-8"><InquiryForm/></div></div></section></>}
